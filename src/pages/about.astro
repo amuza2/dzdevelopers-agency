@@ -42,7 +42,7 @@ const facts = [
   <section class="section">
     <div class="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
       <div data-reveal>
-        <p class="eyebrow text-ink-400">The studio</p>
+        <p class="eyebrow text-ink-500">The studio</p>
         <h2 class="t-h2 mt-4">Close to the work, close to you</h2>
       </div>
 
@@ -74,7 +74,7 @@ const facts = [
       {
         facts.map((fact) => (
           <div>
-            <dt class="text-[10.5px] uppercase tracking-[0.2em] text-ink-400">{fact.label}</dt>
+            <dt class="text-[10.5px] uppercase tracking-[0.2em] text-ink-500">{fact.label}</dt>
             <dd class="mt-2 font-display text-[17px] font-light text-ink-700">{fact.value}</dd>
           </div>
         ))
@@ -86,7 +86,7 @@ const facts = [
   <section class="section" aria-labelledby="location-heading">
     <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <div data-reveal>
-        <p class="eyebrow text-ink-400">Find us</p>
+        <p class="eyebrow text-ink-500">Find us</p>
         <h2 id="location-heading" class="t-h2 mt-4">The studio in Hadjout</h2>
 
         <Address class="mt-6 text-[15px] leading-[1.9] text-ink-500" />
@@ -95,7 +95,7 @@ const facts = [
           href="https://www.google.com/maps?q=36.50607717760867,2.4175567190652605"
           target="_blank"
           rel="noopener noreferrer"
-          class="link-more mt-6 text-brand-500 hover:text-brand-700"
+          class="link-more mt-6 text-brand-700 hover:text-ink-900"
         >
           Open in Google Maps
           <Icon name="arrow-up-right" size={14} />
@@ -119,7 +119,7 @@ const facts = [
   <section class="band-light pattern-geo-light" aria-labelledby="values-heading">
     <div class="wrap py-20">
       <div class="text-center" data-reveal>
-        <p class="eyebrow text-ink-400">How we work</p>
+        <p class="eyebrow text-ink-500">How we work</p>
         <h2 id="values-heading" class="t-h2 mt-4">Three rules we do not bend</h2>
         <hr class="rule mx-auto mt-8 w-16 border-brand-500" />
       </div>
@@ -128,7 +128,7 @@ const facts = [
         {
           values.map((value, index) => (
             <li class="border-t border-ink-200 pt-6" data-reveal style={`--reveal-delay:${index * 80}ms`}>
-              <span class="font-display text-[34px] font-light leading-none text-brand-500/60">
+              <span class="font-display text-[34px] font-light leading-none text-brand-500/75">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <h3 class="mt-4 font-display text-[19px] font-light text-ink-700">{value.title}</h3>
@@ -146,7 +146,7 @@ const facts = [
       <h2 class="mx-auto max-w-3xl font-display text-[22px] font-light leading-[1.6] text-white sm:text-[26px]" data-reveal>
         You talk to the engineer, not a sales team
       </h2>
-      <p class="mx-auto mt-4 max-w-xl text-[14px] leading-[1.9] text-white/60" data-reveal style="--reveal-delay:80ms">
+      <p class="mx-auto mt-4 max-w-xl text-[14px] leading-[1.9] text-white/70" data-reveal style="--reveal-delay:80ms">
         Short calls, written updates, and a repository you have access to from
         day one. If something is going to slip, you hear it early.
       </p>

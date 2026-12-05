@@ -76,47 +76,61 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   <div
     id="mobile-menu"
     data-menu-panel
+    inert
     class="grid grid-rows-[0fr] overflow-hidden transition-all duration-300 md:hidden"
   >
     <div class="min-h-0">
-      <ul class="wrap border-t border-white/10 py-3">
-        {
-          links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class={`block border-b border-white/[0.06] py-3 text-[12px] uppercase tracking-[0.16em] no-underline transition-colors ${
-                  isCurrent(link.href) ? 'text-brand-500' : 'text-ink-400 hover:text-white'
-                }`}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-        <li class="pt-4 pb-2">
-          <a
-            href="/contact"
-            class="block border border-white/40 px-4 py-3 text-center text-[11px] uppercase tracking-[0.16em] text-white no-underline"
-          >
-            Start a project
-          </a>
-        </li>
-      </ul>
+      <nav aria-label="Mobile">
+        <ul class="wrap border-t border-white/10 py-3">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={isCurrent(link.href) ? 'page' : undefined}
+                  class={`block border-b border-white/[0.06] py-3 text-[12px] uppercase tracking-[0.16em] no-underline transition-colors ${
+                    isCurrent(link.href) ? 'text-brand-400' : 'text-ink-400 hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+          <li class="pt-4 pb-2">
+            <a
+              href="/contact"
+              class="block border border-white/40 px-4 py-3 text-center text-[11px] uppercase tracking-[0.16em] text-white no-underline transition-colors hover:border-brand-500 hover:bg-brand-500"
+            >
+              Start a project
+            </a>
+          </li>
+        </ul>
+      </nav>
     </div>
   </div>
 </header>
 
 <script>
+  let activeCloseMenu: ((restoreFocus?: boolean) => void) | null = null
+
   function bindMenu() {
     const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')
     const panel = document.querySelector<HTMLElement>('[data-menu-panel]')
     if (!toggle || !panel || toggle.dataset.bound === 'true') return
 
     toggle.dataset.bound = 'true'
-    const setOpen = (open: boolean) => {
+    const setOpen = (open: boolean, restoreFocus = false) => {
       toggle.setAttribute('aria-expanded', String(open))
       panel.style.gridTemplateRows = open ? '1fr' : '0fr'
+      panel.inert = !open
+      if (!open && restoreFocus) toggle.focus()
+    }
+
+    activeCloseMenu = (restoreFocus = false) => {
+      if (toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false, restoreFocus)
+      }
     }
 
     toggle.addEventListener('click', () => {
@@ -128,6 +142,12 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     })
   }
 
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') activeCloseMenu?.(true)
+  })
+  document.addEventListener('astro:before-swap', () => activeCloseMenu?.(false))
   document.addEventListener('astro:page-load', bindMenu)
   document.addEventListener('astro:after-swap', bindMenu)
+
+  bindMenu()
 </script>

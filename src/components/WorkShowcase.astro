@@ -134,7 +134,7 @@ const projects: Project[] = [
           alt=""
           width="1200"
           height="900"
-          class="max-h-[58vh] w-full object-cover"
+          class="max-h-[58vh] w-full object-covercover"
         />
       </div>
 
@@ -148,7 +148,8 @@ const projects: Project[] = [
             <h3
               id="work-modal-title"
               data-modal-title
-              class="mt-1.5 font-display text-[24px] font-light leading-snug text-white sm:text-[26px]"
+              tabindex="-1"
+              class="mt-1.5 font-display text-[24px] font-light leading-snug text-white focus:outline-none sm:text-[26px]"
             />
           </div>
 
@@ -207,6 +208,8 @@ const projects: Project[] = [
     const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-modal-close]')
 
     let selectedProject: Project | null = null
+    let lastTrigger: HTMLButtonElement | null = null
+    let navigatingAway = false
 
     const closeModal = () => {
       if (dialog.open) dialog.close()
@@ -214,8 +217,10 @@ const projects: Project[] = [
       document.body.style.overflow = ''
     }
 
-    const openModal = (project: Project) => {
+    const openModal = (project: Project, trigger: HTMLButtonElement) => {
       selectedProject = project
+      lastTrigger = trigger
+      navigatingAway = false
 
       if (imgEl) {
         imgEl.src = project.image
@@ -241,18 +246,20 @@ const projects: Project[] = [
 
       document.body.style.overflow = 'hidden'
       dialog.showModal()
+      titleEl?.focus({ preventScroll: true })
     }
 
     root.querySelectorAll<HTMLButtonElement>('[data-project-trigger]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const id = trigger.dataset.projectTrigger
         const project = id ? byId.get(id) : undefined
-        if (project) openModal(project)
+        if (project) openModal(project, trigger)
       })
     })
 
     closeBtn?.addEventListener('click', closeModal)
     ctaEl?.addEventListener('click', () => {
+      navigatingAway = true
       if (selectedProject) closeModal()
     })
 
@@ -265,6 +272,8 @@ const projects: Project[] = [
     dialog.addEventListener('close', () => {
       selectedProject = null
       document.body.style.overflow = ''
+      if (!navigatingAway) lastTrigger?.focus()
+      lastTrigger = null
     })
   }
 
