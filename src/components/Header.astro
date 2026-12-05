@@ -36,7 +36,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
                 href={link.href}
                 aria-current={isCurrent(link.href) ? 'page' : undefined}
                 class={`relative flex h-[72px] items-center text-[11.5px] uppercase tracking-[0.16em] no-underline transition-colors duration-300 ${
-                  isCurrent(link.href) ? 'text-white' : 'text-ink-400 hover:text-white'
+                  isCurrent(link.href) ? 'text-white' : 'text-ink-300 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -55,7 +55,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <div class="flex shrink-0 items-center gap-3">
       <a
         href="/contact"
-        class="hidden border border-white/40 px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white no-underline transition-colors duration-300 hover:border-brand-500 hover:bg-brand-500 sm:inline-block lg:px-6"
+        class="hidden border border-brand-400/55 px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-brand-200 no-underline transition-colors duration-300 hover:border-brand-500 hover:bg-brand-500 hover:text-white sm:inline-block lg:px-6"
       >
         Start a project
       </a>
@@ -89,7 +89,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
                   href={link.href}
                   aria-current={isCurrent(link.href) ? 'page' : undefined}
                   class={`block border-b border-white/[0.06] py-3 text-[12px] uppercase tracking-[0.16em] no-underline transition-colors ${
-                    isCurrent(link.href) ? 'text-brand-400' : 'text-ink-400 hover:text-white'
+                    isCurrent(link.href) ? 'text-brand-400' : 'text-ink-300 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -100,7 +100,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
           <li class="pt-4 pb-2">
             <a
               href="/contact"
-              class="block border border-white/40 px-4 py-3 text-center text-[11px] uppercase tracking-[0.16em] text-white no-underline transition-colors hover:border-brand-500 hover:bg-brand-500"
+              class="block border border-brand-400/55 px-4 py-3 text-center text-[11px] uppercase tracking-[0.16em] text-brand-200 no-underline transition-colors hover:border-brand-500 hover:bg-brand-500 hover:text-white"
             >
               Start a project
             </a>

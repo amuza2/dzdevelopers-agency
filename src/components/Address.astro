@@ -1,4 +1,6 @@
 ---
+import { ADDRESS } from '../data/contact'
+
 /*
   The studio address, in one place so the footer, the about page and the
   structured data never drift apart.
@@ -11,7 +13,7 @@ const { class: className = '' } = Astro.props
 ---
 
 <address class={`not-italic ${className}`}>
-  Cité HM, 3e étage<br />
-  Hadjout, Tipaza<br />
-  Algeria
+  {ADDRESS.line1}<br />
+  {ADDRESS.line2}<br />
+  {ADDRESS.country}
 </address>

@@ -3,7 +3,7 @@ import '../styles/global.css'
 import ClientRouter from 'astro/components/ClientRouter.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
-import { EMAIL, PHONE } from '../data/contact'
+import { ADDRESS, EMAIL, PHONE } from '../data/contact'
 
 interface Props {
   title: string
@@ -38,10 +38,10 @@ const organization = {
   email: EMAIL,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Cité HM, 3e étage',
-    addressLocality: 'Hadjout',
-    addressRegion: 'Tipaza',
-    addressCountry: 'DZ',
+    streetAddress: ADDRESS.street,
+    addressLocality: ADDRESS.locality,
+    addressRegion: ADDRESS.region,
+    addressCountry: ADDRESS.countryCode,
   },
   geo: {
     '@type': 'GeoCoordinates',
@@ -74,13 +74,13 @@ const organization = {
       document.documentElement.classList.add('js')
     </script>
 
-    <!-- Lato 300 is the template's display face; Roboto 300/400 handles body
-         copy and the small uppercase labels. -->
+    <!-- Lato 300 is the template's display face; Roboto 300/400/500 handles body
+         copy, the wordmark and the small uppercase labels. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@300&family=Roboto:wght@300;400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300&family=Roboto:wght@300;400;500&display=swap"
     />
 
     <meta property="og:type" content="website" />

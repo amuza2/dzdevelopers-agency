@@ -5,6 +5,7 @@ import CtaBand from '../components/CtaBand.astro'
 import PhotoStrip from '../components/PhotoStrip.astro'
 import Address from '../components/Address.astro'
 import Icon from '../components/Icon.astro'
+import { ADDRESS } from '../data/contact'
 
 const values = [
   {
@@ -25,7 +26,7 @@ const facts = [
   { label: 'Focus', value: 'Web & mobile products' },
   { label: 'Core stack', value: 'Django · Vue · Flutter' },
   { label: 'Infrastructure', value: 'Docker · PostgreSQL' },
-  { label: 'Based in', value: 'Hadjout, Tipaza' },
+  { label: 'Based in', value: ADDRESS.full },
 ]
 ---
 
@@ -70,12 +71,12 @@ const facts = [
 
   <!-- Facts, ruled like the template's metadata rows. -->
   <div class="border-y border-ink-100">
-    <dl class="wrap grid grid-cols-2 gap-y-8 py-10 sm:grid-cols-4">
+    <dl class="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:grid-cols-4">
       {
         facts.map((fact) => (
           <div>
             <dt class="text-[10.5px] uppercase tracking-[0.2em] text-ink-500">{fact.label}</dt>
-            <dd class="mt-2 font-display text-[17px] font-light text-ink-700">{fact.value}</dd>
+            <dd class="mt-2 font-display text-[17px] font-light leading-snug text-ink-700">{fact.value}</dd>
           </div>
         ))
       }
