@@ -206,6 +206,17 @@
   .work-dialog[open] {
     animation: dialog-in 0.25s var(--ease-soft) both;
   }
+
+  /* Full-screen image lightbox on /projects. */
+  .lightbox-dialog::backdrop {
+    background-color: rgb(4 8 7 / 0.92);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox-dialog[open] {
+    display: flex;
+    animation: page-in 0.2s var(--ease-soft) both;
+  }
 }
 
 @keyframes dialog-in {

@@ -9,6 +9,7 @@ const columns = [
   {
     title: 'Studio',
     links: [
+      { href: '/projects', label: 'Projects' },
       { href: '/about', label: 'About us' },
       { href: '/team', label: 'Our team' },
       { href: '/contact', label: 'Contact' },
@@ -44,7 +45,9 @@ const columns = [
     {
       columns.map((column) => (
         <div>
-          <h2 class="text-[11px] uppercase tracking-[0.2em] text-white/60">{column.title}</h2>
+          <h2 class="text-[11px] uppercase tracking-[0.2em] text-white/60">
+            {column.title}
+          </h2>
           <ul class="mt-5 space-y-2.5">
             {column.links.map((link) => (
               <li>
@@ -62,9 +65,11 @@ const columns = [
     }
 
     <div>
-      <h2 class="text-[11px] uppercase tracking-[0.2em] text-white/60">Get in touch</h2>
+      <h2 class="text-[11px] uppercase tracking-[0.2em] text-white/60">
+        Get in touch
+      </h2>
       <p class="mt-5 text-[14px] leading-[1.85] text-ink-400">
-        Tell us what you are building.<br />We reply within one working day.
+        Tell us what you are building. We reply within one working day.
       </p>
       <a
         href={`mailto:${EMAIL}`}

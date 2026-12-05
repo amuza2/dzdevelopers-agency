@@ -1,0 +1,528 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHeader from '../components/PageHeader.astro'
+import CtaBand from '../components/CtaBand.astro'
+import Icon from '../components/Icon.astro'
+import { PROJECT_CATEGORIES, projects } from '../data/projects'
+---
+
+<Base
+  title="Projects — DZ Developers"
+  description="Selected web applications, e-commerce platforms and mobile apps designed, built and deployed by DZ Developers."
+>
+  <PageHeader
+    eyebrow="Selected work"
+    title="Products in production"
+    lead="Real web platforms, e-commerce storefronts and mobile apps — built end-to-end with clean code, structured data and predictable deployments."
+  />
+
+  <section class="section" data-projects-page>
+    <div class="wrap">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink-200 pb-6" data-reveal>
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+          {
+            PROJECT_CATEGORIES.map((category, index) => (
+              <button
+                type="button"
+                data-filter-btn={category.id}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                class="cursor-pointer border border-ink-200 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-ink-600 transition-colors duration-200 hover:border-brand-500 hover:text-brand-700 aria-pressed:border-brand-500 aria-pressed:bg-brand-500 aria-pressed:text-white"
+              >
+                {category.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <p data-projects-count class="text-[11px] uppercase tracking-[0.18em] text-ink-500">
+          Showing {projects.length} of {projects.length} projects
+        </p>
+      </div>
+
+      <div class="divide-y divide-ink-200">
+        {
+          projects.map((project, index) => {
+            const slides =
+              project.gallery && project.gallery.length > 0
+                ? project.gallery
+                : [{ src: project.image, alt: project.alt, label: project.modalTitle || project.name }]
+            const multi = slides.length > 1
+            const reversed = index % 2 === 1
+            return (
+              <article
+                data-project-card
+                data-project-category={project.category}
+                class="grid items-start gap-10 py-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-16"
+              >
+                <div
+                  class={reversed ? 'lg:order-2' : undefined}
+                  data-reveal
+                  data-project-gallery
+                  data-gallery-slides={JSON.stringify(slides)}
+                  tabindex={multi ? 0 : undefined}
+                  aria-label={`${project.name} screenshot gallery`}
+                >
+                  <div class="group relative aspect-[4/3] overflow-hidden border border-ink-200 bg-[#08100d]">
+                    <button
+                      type="button"
+                      data-gallery-open
+                      aria-haspopup="dialog"
+                      aria-label={`View full-size screenshot for ${project.name}`}
+                      class="block h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-400"
+                    >
+                      <img
+                        data-gallery-main
+                        src={slides[0].src}
+                        alt={slides[0].alt}
+                        width="1200"
+                        height="900"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        class={`h-full w-full transition-transform duration-300 group-hover:scale-[1.02] ${
+                          multi ? 'object-contain' : 'object-cover'
+                        }`}
+                      />
+                    </button>
+
+                    <span
+                      aria-hidden="true"
+                      class="pointer-events-none absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 border border-white/25 bg-forest-950/85 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/85 opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100"
+                    >
+                      <Icon name="zoom-in" size={13} />
+                      Zoom
+                    </span>
+
+                    {
+                      multi && (
+                        <>
+                          <button
+                            type="button"
+                            data-gallery-prev
+                            aria-label={`Previous screenshot for ${project.name}`}
+                            class="absolute left-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-forest-950/85 text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:bg-forest-950 hover:text-white"
+                          >
+                            <Icon name="chevron-left" size={16} />
+                          </button>
+
+                          <button
+                            type="button"
+                            data-gallery-next
+                            aria-label={`Next screenshot for ${project.name}`}
+                            class="absolute right-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-forest-950/85 text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:bg-forest-950 hover:text-white"
+                          >
+                            <Icon name="chevron-right" size={16} />
+                          </button>
+
+                          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-gradient-to-t from-forest-950/90 via-forest-950/55 to-transparent px-4 py-3">
+                            <p
+                              data-gallery-caption
+                              class="text-[10.5px] uppercase tracking-[0.16em] text-white/90"
+                            >
+                              {`1 / ${slides.length}${slides[0].label ? ` — ${slides[0].label}` : ''}`}
+                            </p>
+                          </div>
+                        </>
+                      )
+                    }
+                  </div>
+
+                  {
+                    multi && (
+                      <div
+                        class="mt-3 grid grid-cols-3 gap-3"
+                        role="tablist"
+                        aria-label={`${project.name} screenshots`}
+                      >
+                        {slides.map((slide, sIdx) => (
+                          <button
+                            type="button"
+                            role="tab"
+                            aria-selected={sIdx === 0 ? 'true' : 'false'}
+                            data-gallery-thumb={String(sIdx)}
+                            class="group relative block cursor-pointer overflow-hidden border border-ink-200 bg-[#0c1613] text-left opacity-70 transition-all duration-200 hover:border-brand-500 hover:opacity-100 aria-selected:border-brand-500 aria-selected:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                          >
+                            <img
+                              src={slide.src}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              aria-hidden="true"
+                              class="aspect-[16/10] w-full object-cover"
+                            />
+                            {slide.label && (
+                              <span class="block truncate border-t border-white/10 bg-forest-950 px-2 py-1.5 text-[10px] uppercase tracking-[0.12em] text-white/80 group-aria-selected:text-brand-400">
+                                {slide.label}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    )
+                  }
+                </div>
+
+                <div class={reversed ? 'lg:order-1' : undefined} data-reveal style="--reveal-delay:90ms">
+                  <div class="flex items-center gap-3">
+                    <span class="font-display text-[13px] font-light tracking-[0.16em] text-brand-700">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span class="h-px w-6 bg-ink-300" aria-hidden="true" />
+                    <p class="eyebrow text-ink-500">{project.tag}</p>
+                  </div>
+
+                  <h2 class="t-h2 mt-4">{project.modalTitle || project.name}</h2>
+
+                  <p class="mt-5 text-[15px] leading-[1.85] text-ink-500">
+                    {project.description}
+                  </p>
+
+                  <div class="mt-6 border-t border-ink-100 pt-5">
+                    <p class="text-[10.5px] uppercase tracking-[0.2em] text-ink-500">Key deliverables</p>
+                    <ul class="mt-3 space-y-2 text-[14px] text-ink-700">
+                      {
+                        project.highlights.map((item) => (
+                          <li class="flex items-baseline gap-2.5 leading-snug">
+                            <span class="text-brand-500" aria-hidden="true">—</span>
+                            <span>{item}</span>
+                          </li>
+                        ))
+                      }
+                    </ul>
+                  </div>
+
+                  <div class="mt-6 flex flex-wrap gap-2">
+                    {
+                      project.techStack.map((tech) => (
+                        <span class="border border-ink-200 bg-ink-50 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-ink-600">
+                          {tech}
+                        </span>
+                      ))
+                    }
+                  </div>
+
+                  <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <a
+                      href={`/contact?project=${encodeURIComponent(project.name)}`}
+                      class="btn btn-solid inline-flex items-center gap-2 px-6 py-3"
+                    >
+                      Request similar project
+                      <Icon name="arrow-right" size={14} />
+                    </a>
+
+                    {
+                      project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="link-more text-brand-700 hover:text-ink-900"
+                        >
+                          Live site
+                          <Icon name="arrow-up-right" size={14} />
+                        </a>
+                      )
+                    }
+                  </div>
+                </div>
+              </article>
+            )
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Pure image-only full-screen lightbox -->
+    <dialog
+      data-lightbox
+      aria-label="Full-size screenshot viewer"
+      class="lightbox-dialog fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none flex-col bg-transparent p-0 text-white"
+    >
+      <div class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between p-4 sm:p-6">
+        <button
+          type="button"
+          data-lightbox-zoom
+          aria-pressed="false"
+          class="pointer-events-auto inline-flex cursor-pointer items-center gap-2 border border-white/25 bg-forest-950/90 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:text-white"
+        >
+          <span data-zoom-in-icon class="inline-flex"><Icon name="zoom-in" size={15} /></span>
+          <span data-zoom-out-icon class="hidden"><Icon name="zoom-out" size={15} /></span>
+          <span data-zoom-label>Zoom</span>
+        </button>
+
+        <button
+          type="button"
+          data-lightbox-close
+          aria-label="Close image viewer"
+          class="pointer-events-auto inline-flex cursor-pointer items-center gap-2 border border-white/25 bg-forest-950/90 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:text-white"
+        >
+          <Icon name="close" size={15} />
+          <span>Close</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        data-lightbox-prev
+        hidden
+        aria-label="Previous screenshot"
+        class="fixed left-4 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-forest-950/90 text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:text-white sm:left-6"
+      >
+        <Icon name="chevron-left" size={20} />
+      </button>
+
+      <button
+        type="button"
+        data-lightbox-next
+        hidden
+        aria-label="Next screenshot"
+        class="fixed right-4 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-forest-950/90 text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:text-white sm:right-6"
+      >
+        <Icon name="chevron-right" size={20} />
+      </button>
+
+      <div
+        data-lightbox-stage
+        class="flex flex-1 items-center justify-center overflow-auto px-4 py-16 sm:px-16"
+      >
+        <img
+          data-lightbox-image
+          src=""
+          alt=""
+          class="max-h-[82vh] max-w-[88vw] cursor-zoom-in select-none object-contain shadow-2xl transition-all duration-200"
+        />
+      </div>
+
+      <div class="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center p-4 sm:p-5">
+        <p
+          data-lightbox-counter
+          class="border border-white/15 bg-forest-950/85 px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-xs"
+        />
+      </div>
+    </dialog>
+  </section>
+
+  <CtaBand
+    title="Have a product in mind?"
+    lead="Tell us what you are trying to build. You will get an honest opinion on scope, stack and timeline."
+  />
+
+  <script>
+    import type { ProjectSlide } from '../data/projects'
+
+    function bindProjectsPage() {
+      const root = document.querySelector<HTMLElement>('[data-projects-page]')
+      if (!root || root.dataset.bound === 'true') return
+      root.dataset.bound = 'true'
+
+      // Category filter buttons
+      const filterBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-filter-btn]')]
+      const cards = [...root.querySelectorAll<HTMLElement>('[data-project-card]')]
+      const countEl = root.querySelector<HTMLElement>('[data-projects-count]')
+      const total = cards.length
+
+      const applyFilter = (category: string) => {
+        let visible = 0
+        cards.forEach((card) => {
+          const match = category === 'all' || card.dataset.projectCategory === category
+          card.hidden = !match
+          if (match) visible += 1
+        })
+
+        filterBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.filterBtn === category))
+        })
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visible} of ${total} ${total === 1 ? 'project' : 'projects'}`
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.dataset.filterBtn || 'all')
+        })
+      })
+
+      // Full-screen image lightbox
+      const lightbox = root.querySelector<HTMLDialogElement>('[data-lightbox]')
+      const lbStage = lightbox?.querySelector<HTMLElement>('[data-lightbox-stage]')
+      const lbImg = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-image]')
+      const lbPrev = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-prev]')
+      const lbNext = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-next]')
+      const lbZoom = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-zoom]')
+      const lbZoomInIcon = lightbox?.querySelector<HTMLElement>('[data-zoom-in-icon]')
+      const lbZoomOutIcon = lightbox?.querySelector<HTMLElement>('[data-zoom-out-icon]')
+      const lbZoomLabel = lightbox?.querySelector<HTMLElement>('[data-zoom-label]')
+      const lbClose = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-close]')
+      const lbCounter = lightbox?.querySelector<HTMLElement>('[data-lightbox-counter]')
+
+      let lbSlides: ProjectSlide[] = []
+      let lbIndex = 0
+      let lbZoomed = false
+      let lbSyncGallery: ((index: number) => void) | null = null
+      let lbTrigger: HTMLElement | null = null
+
+      const setZoom = (zoomed: boolean) => {
+        lbZoomed = zoomed
+        if (lbZoom) lbZoom.setAttribute('aria-pressed', String(zoomed))
+        if (lbZoomLabel) lbZoomLabel.textContent = zoomed ? 'Zoom out' : 'Zoom'
+        if (lbZoomInIcon) {
+          lbZoomInIcon.classList.toggle('hidden', zoomed)
+          lbZoomInIcon.classList.toggle('inline-flex', !zoomed)
+        }
+        if (lbZoomOutIcon) {
+          lbZoomOutIcon.classList.toggle('hidden', !zoomed)
+          lbZoomOutIcon.classList.toggle('inline-flex', zoomed)
+        }
+        if (lbImg) {
+          lbImg.className = zoomed
+            ? 'h-auto w-[min(1440px,160vw)] max-w-none cursor-zoom-out select-none shadow-2xl transition-all duration-200'
+            : 'max-h-[82vh] max-w-[88vw] cursor-zoom-in select-none object-contain shadow-2xl transition-all duration-200'
+        }
+        if (lbStage) {
+          lbStage.classList.toggle('items-start', zoomed)
+          lbStage.classList.toggle('items-center', !zoomed)
+          lbStage.scrollTo({ top: 0, left: 0 })
+        }
+      }
+
+      const renderLightboxSlide = (index: number) => {
+        if (!lbSlides.length) return
+        lbIndex = (index + lbSlides.length) % lbSlides.length
+        const slide = lbSlides[lbIndex]
+        setZoom(false)
+
+        if (lbImg) {
+          lbImg.src = slide.src
+          lbImg.alt = slide.alt
+        }
+
+        const multi = lbSlides.length > 1
+        if (lbPrev) lbPrev.hidden = !multi
+        if (lbNext) lbNext.hidden = !multi
+
+        if (lbCounter) {
+          if (multi) {
+            const count = `${lbIndex + 1} / ${lbSlides.length}`
+            lbCounter.textContent = slide.label ? `${count} — ${slide.label}` : count
+          } else {
+            lbCounter.textContent = slide.label || slide.alt
+          }
+        }
+
+        lbSyncGallery?.(lbIndex)
+      }
+
+      const openLightbox = (
+        slides: ProjectSlide[],
+        startIndex: number,
+        trigger: HTMLElement,
+        syncGallery?: (index: number) => void,
+      ) => {
+        if (!lightbox) return
+        lbSlides = slides
+        lbTrigger = trigger
+        lbSyncGallery = syncGallery || null
+        renderLightboxSlide(startIndex)
+        document.body.style.overflow = 'hidden'
+        lightbox.showModal()
+        lbClose?.focus({ preventScroll: true })
+      }
+
+      const closeLightbox = () => {
+        if (lightbox?.open) lightbox.close()
+      }
+
+      lbClose?.addEventListener('click', closeLightbox)
+      lbZoom?.addEventListener('click', () => setZoom(!lbZoomed))
+      lbImg?.addEventListener('click', () => setZoom(!lbZoomed))
+      lbPrev?.addEventListener('click', () => renderLightboxSlide(lbIndex - 1))
+      lbNext?.addEventListener('click', () => renderLightboxSlide(lbIndex + 1))
+
+      lbStage?.addEventListener('click', (event) => {
+        if (event.target === lbStage) closeLightbox()
+      })
+
+      lightbox?.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' && lbSlides.length > 1) {
+          event.preventDefault()
+          renderLightboxSlide(lbIndex - 1)
+        } else if (event.key === 'ArrowRight' && lbSlides.length > 1) {
+          event.preventDefault()
+          renderLightboxSlide(lbIndex + 1)
+        }
+      })
+
+      lightbox?.addEventListener('close', () => {
+        setZoom(false)
+        lbSlides = []
+        lbSyncGallery = null
+        document.body.style.overflow = ''
+        lbTrigger?.focus()
+        lbTrigger = null
+      })
+
+      // Inline image galleries (Prev / Next / Thumbnails / Click to open full-screen lightbox)
+      root.querySelectorAll<HTMLElement>('[data-project-gallery]').forEach((gallery) => {
+        const slides: ProjectSlide[] = JSON.parse(gallery.dataset.gallerySlides || '[]')
+        if (!slides.length) return
+
+        const mainImg = gallery.querySelector<HTMLImageElement>('[data-gallery-main]')
+        const openBtn = gallery.querySelector<HTMLButtonElement>('[data-gallery-open]')
+        const captionEl = gallery.querySelector<HTMLElement>('[data-gallery-caption]')
+        const prevBtn = gallery.querySelector<HTMLButtonElement>('[data-gallery-prev]')
+        const nextBtn = gallery.querySelector<HTMLButtonElement>('[data-gallery-next]')
+        const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]')]
+
+        let current = 0
+
+        const show = (index: number) => {
+          current = (index + slides.length) % slides.length
+          const slide = slides[current]
+
+          if (mainImg) {
+            mainImg.src = slide.src
+            mainImg.alt = slide.alt
+          }
+
+          if (captionEl && slides.length > 1) {
+            const counter = `${current + 1} / ${slides.length}`
+            captionEl.textContent = slide.label ? `${counter} — ${slide.label}` : counter
+          }
+
+          thumbs.forEach((t, i) => {
+            t.setAttribute('aria-selected', String(i === current))
+          })
+        }
+
+        openBtn?.addEventListener('click', () => {
+          openLightbox(slides, current, openBtn, slides.length > 1 ? show : undefined)
+        })
+
+        if (slides.length > 1) {
+          prevBtn?.addEventListener('click', () => show(current - 1))
+          nextBtn?.addEventListener('click', () => show(current + 1))
+          thumbs.forEach((t, i) => t.addEventListener('click', () => show(i)))
+
+          gallery.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+              event.preventDefault()
+              show(current - 1)
+            } else if (event.key === 'ArrowRight') {
+              event.preventDefault()
+              show(current + 1)
+            }
+          })
+        }
+      })
+    }
+
+    document.addEventListener('astro:before-swap', () => {
+      document.body.style.overflow = ''
+    })
+    document.addEventListener('astro:page-load', bindProjectsPage)
+    document.addEventListener('astro:after-swap', bindProjectsPage)
+
+    bindProjectsPage()
+  </script>
+</Base>

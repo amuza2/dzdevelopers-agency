@@ -5,6 +5,7 @@ import Logo from './Logo.astro'
 const links = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
+  { href: '/projects', label: 'Projects' },
   { href: '/about', label: 'About' },
   { href: '/team', label: 'Team' },
   { href: '/contact', label: 'Contact' },
@@ -18,7 +19,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   transition:name="site-header"
   class="sticky top-0 z-50 border-b border-white/[0.07] bg-ink-900"
 >
-  <div class="wrap flex h-[72px] items-center justify-between gap-4 lg:gap-8">
+  <div class="wrap flex h-[72px] items-center justify-between gap-4 lg:gap-6">
     <a
       href="/"
       class="inline-flex shrink-0 items-center no-underline transition-opacity duration-300 hover:opacity-85"
@@ -27,8 +28,8 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       <Logo size="header" />
     </a>
 
-    <nav aria-label="Main" class="hidden md:block">
-      <ul class="flex items-center gap-5 lg:gap-8">
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-6 xl:gap-8">
         {
           links.map((link) => (
             <li>
@@ -63,7 +64,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       <button
         type="button"
         data-menu-toggle
-        class="inline-flex h-9 w-9 items-center justify-center border border-white/25 text-white/80 transition-colors hover:border-white/60 hover:text-white md:hidden"
+        class="inline-flex h-9 w-9 items-center justify-center border border-white/25 text-white/80 transition-colors hover:border-white/60 hover:text-white lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Toggle navigation"
@@ -77,7 +78,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     id="mobile-menu"
     data-menu-panel
     inert
-    class="grid grid-rows-[0fr] overflow-hidden transition-all duration-300 md:hidden"
+    class="grid grid-rows-[0fr] overflow-hidden transition-all duration-300 lg:hidden"
   >
     <div class="min-h-0">
       <nav aria-label="Mobile">
