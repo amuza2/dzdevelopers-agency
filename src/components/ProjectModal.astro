@@ -240,6 +240,10 @@ const { projects } = Astro.props
         }
       }
       if (highlightsEl) {
+        highlightsEl.className =
+          project.highlights.length === 4
+            ? 'mt-2.5 grid gap-3 text-[13.5px] text-white/80 sm:grid-cols-2 sm:gap-4'
+            : 'mt-2.5 grid gap-2 text-[13.5px] text-white/80 sm:grid-cols-3 sm:gap-4'
         highlightsEl.replaceChildren(
           ...project.highlights.map((item) => {
             const li = document.createElement('li')

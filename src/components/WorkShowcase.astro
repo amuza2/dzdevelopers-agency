@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro'
 import ProjectModal from './ProjectModal.astro'
-import { projects } from '../data/projects'
+import { featuredProjects } from '../data/projects'
 ---
 
 <section class="section bg-forest-950 text-white" aria-labelledby="work-heading" data-work-showcase>
@@ -14,7 +14,7 @@ import { projects } from '../data/projects'
 
     <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {
-        projects.map((project, index) => (
+        featuredProjects.map((project, index) => (
           <article data-reveal style={`--reveal-delay:${index * 90}ms`}>
             <button
               type="button"
@@ -64,5 +64,5 @@ import { projects } from '../data/projects'
     </p>
   </div>
 
-  <ProjectModal projects={projects} />
+  <ProjectModal projects={featuredProjects} />
 </section>
