@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+
+const links = [
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About the studio' },
+  { href: '/team', label: 'Our team' },
+]
+---
+
+<Base
+  title="Page not found — DZ Developers"
+  description="The page you are looking for does not exist or may have moved."
+  noindex
+>
+  <section class="section">
+    <div class="wrap py-10 text-center sm:py-16">
+      <p class="eyebrow text-brand-500" data-reveal>Error 404</p>
+      <h1 class="t-hero mx-auto mt-5 max-w-2xl text-ink-700" data-reveal style="--reveal-delay:70ms">
+        This page could not be found
+      </h1>
+      <hr class="rule mx-auto mt-8 w-16 border-brand-500" data-reveal style="--reveal-delay:110ms" />
+      <p
+        class="mx-auto mt-8 max-w-xl text-[15px] leading-[1.9] text-ink-500"
+        data-reveal
+        style="--reveal-delay:140ms"
+      >
+        The link may be out of date or the address might have a typo. You can head
+        back to the home page, or get in touch directly if you were looking for
+        something specific.
+      </p>
+
+      <div
+        class="mt-10 flex flex-wrap items-center justify-center gap-4"
+        data-reveal
+        style="--reveal-delay:200ms"
+      >
+        <a href="/" class="btn btn-solid">Back to home</a>
+        <a href="/contact" class="btn btn-outline-dark">Contact us</a>
+      </div>
+
+      <ul
+        class="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-ink-100 pt-10"
+        data-reveal
+        style="--reveal-delay:240ms"
+      >
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class="link-more text-ink-500 hover:text-brand-500">
+                {link.label}
+                <Icon name="arrow-right" size={13} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
