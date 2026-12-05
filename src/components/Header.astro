@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro'
+import Logo from './Logo.astro'
 
 const links = [
   { href: '/', label: 'Home' },
@@ -17,14 +18,17 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   transition:name="site-header"
   class="sticky top-0 z-50 border-b border-white/[0.07] bg-ink-900"
 >
-  <div class="wrap flex h-[72px] items-center justify-between gap-8">
-    <a href="/" class="flex items-baseline gap-1 no-underline" aria-label="DZ Developers — home">
-      <span class="font-display text-[22px] font-light tracking-[0.01em] text-white">DZ</span>
-      <span class="font-display text-[22px] font-light tracking-[0.01em] text-brand-500">Developers</span>
+  <div class="wrap flex h-[72px] items-center justify-between gap-4 lg:gap-8">
+    <a
+      href="/"
+      class="inline-flex shrink-0 items-center no-underline transition-opacity duration-300 hover:opacity-85"
+      aria-label="DZ Developers — home"
+    >
+      <Logo size="header" />
     </a>
 
     <nav aria-label="Main" class="hidden md:block">
-      <ul class="flex items-center gap-8">
+      <ul class="flex items-center gap-5 lg:gap-8">
         {
           links.map((link) => (
             <li>
@@ -48,10 +52,10 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       </ul>
     </nav>
 
-    <div class="flex items-center gap-3">
+    <div class="flex shrink-0 items-center gap-3">
       <a
         href="/contact"
-        class="hidden border border-white/40 px-6 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white no-underline transition-colors duration-300 hover:border-brand-500 hover:bg-brand-500 sm:inline-block"
+        class="hidden border border-white/40 px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white no-underline transition-colors duration-300 hover:border-brand-500 hover:bg-brand-500 sm:inline-block lg:px-6"
       >
         Start a project
       </a>

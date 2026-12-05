@@ -23,8 +23,11 @@
   --color-ink-100: #efefef;
   --color-ink-50: #f7f7f7;
 
+  --color-forest-950: #0c1613;
+
   --color-brand-50: #eef7f2;
   --color-brand-200: #bfe3d2;
+  --color-brand-400: #5cb88b;
   --color-brand-500: #239963;
   --color-brand-600: #1e8a59;
   --color-brand-700: #177d4e;
@@ -192,6 +195,27 @@
 
   .tile:hover .tile-veil {
     @apply opacity-100;
+  }
+
+  /* Native <dialog> quick-view modal for portfolio items. */
+  .work-dialog::backdrop {
+    background-color: rgb(4 10 8 / 0.82);
+    backdrop-filter: blur(4px);
+  }
+
+  .work-dialog[open] {
+    animation: dialog-in 0.25s var(--ease-soft) both;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

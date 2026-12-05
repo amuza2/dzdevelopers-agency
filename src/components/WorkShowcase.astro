@@ -1,0 +1,278 @@
+---
+import Icon from './Icon.astro'
+
+export interface Project {
+  id: string
+  name: string
+  tag: string
+  image: string
+  alt: string
+  techStack: string[]
+  description: string
+}
+
+const projects: Project[] = [
+  {
+    id: 'techgear',
+    name: 'TechGear Marketplace',
+    tag: 'E-commerce platform',
+    image: '/images/work-techgear.jpg',
+    alt: 'Dark-mode gaming hardware e-commerce storefront for TechGear Marketplace',
+    techStack: ['Django', 'PostgreSQL', 'Vue', 'Tailwind CSS'],
+    description:
+      'High-performance hardware storefront with server-rendered product catalogues, dynamic filtering, and full inventory administration.',
+  },
+  {
+    id: 'novotrend',
+    name: 'NovoTrend Retail',
+    tag: 'Web platform',
+    image: '/images/work-novotrend.jpg',
+    alt: 'Modern fashion and apparel retail web storefront for NovoTrend Retail',
+    techStack: ['Django', 'Vue', 'PostgreSQL', 'Docker'],
+    description:
+      'Multi-category fashion retail platform with real-time stock sync, order management, and containerised deployments.',
+  },
+  {
+    id: 'orbit',
+    name: 'Orbit Mobile Shop',
+    tag: 'Mobile app',
+    image: '/images/work-orbit-mobile.jpg',
+    alt: 'Dark-mode mobile shopping catalog and checkout screens for Orbit Mobile Shop',
+    techStack: ['Flutter', 'Django REST API', 'PostgreSQL', 'Stripe'],
+    description:
+      'Cross-platform iOS and Android shopping app sharing a single Flutter codebase and documented REST API with instant checkout.',
+  },
+]
+---
+
+<section class="section bg-forest-950 text-white" aria-labelledby="work-heading" data-work-showcase>
+  <div class="wrap">
+    <div class="text-center" data-reveal>
+      <p class="eyebrow text-white/55">Selected work</p>
+      <h2 id="work-heading" class="t-h2 mt-4 text-white">Products in production</h2>
+      <hr class="mx-auto mt-8 w-16 border-0 border-t border-brand-400/70" />
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((project, index) => (
+          <article data-reveal style={`--reveal-delay:${index * 90}ms`}>
+            <button
+              type="button"
+              data-project-trigger={project.id}
+              aria-haspopup="dialog"
+              aria-label={`View details for ${project.name} — ${project.tag}`}
+              class="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-400"
+            >
+              <span class="tile block aspect-[4/3] ring-1 ring-white/[0.08]">
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  class="group-hover:scale-[1.04]"
+                />
+                <span class="tile-veil group-hover:opacity-100" />
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none absolute bottom-3 right-3 border border-white/25 bg-forest-950/85 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white/90 opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100"
+                >
+                  Quick view
+                </span>
+              </span>
+
+              <span class="mt-6 block text-center">
+                <span class="inline-block border-b border-white/25 pb-2.5 font-display text-[21px] font-light text-brand-400 transition-colors duration-300 group-hover:border-brand-400 group-hover:text-white">
+                  {project.name}
+                </span>
+                <span class="mt-3.5 block text-[10.5px] uppercase tracking-[0.2em] text-white/50">
+                  {project.tag}
+                </span>
+              </span>
+            </button>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-16 text-center" data-reveal>
+      <a href="/contact" class="link-more text-brand-400 hover:text-white">
+        Talk about your project
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </p>
+  </div>
+
+  <script
+    type="application/json"
+    data-work-projects
+    set:html={JSON.stringify(projects)}
+  />
+
+  <dialog
+    data-work-modal
+    aria-labelledby="work-modal-title"
+    aria-describedby="work-modal-desc"
+    class="work-dialog m-auto w-[calc(100%-2rem)] max-w-3xl overflow-hidden border border-brand-400/20 bg-[#101c18] p-0 text-white shadow-2xl"
+  >
+    <div class="relative">
+      <button
+        type="button"
+        data-modal-close
+        aria-label="Close modal"
+        class="absolute right-3 top-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-white/20 bg-forest-950/80 text-white/80 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:bg-forest-950 hover:text-white"
+      >
+        <Icon name="close" size={16} />
+      </button>
+
+      <div class="max-h-[58vh] overflow-hidden bg-[#08100d]">
+        <img
+          data-modal-image
+          src=""
+          alt=""
+          width="1200"
+          height="900"
+          class="max-h-[58vh] w-full object-cover"
+        />
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+          <div>
+            <p
+              data-modal-tag
+              class="text-[10.5px] uppercase tracking-[0.2em] text-brand-400"
+            />
+            <h3
+              id="work-modal-title"
+              data-modal-title
+              class="mt-1.5 font-display text-[24px] font-light leading-snug text-white sm:text-[26px]"
+            />
+          </div>
+
+          <a
+            data-modal-cta
+            href="/contact"
+            class="btn btn-solid inline-flex shrink-0 items-center justify-center gap-2 px-6 py-3"
+          >
+            Request similar project
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+
+        <p
+          id="work-modal-desc"
+          data-modal-desc
+          class="mt-4 text-[14.5px] leading-[1.85] text-white/70"
+        />
+
+        <div data-modal-stack class="mt-5 flex flex-wrap gap-2" />
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  interface Project {
+    id: string
+    name: string
+    tag: string
+    image: string
+    alt: string
+    techStack: string[]
+    description: string
+  }
+
+  function bindWorkShowcase() {
+    const root = document.querySelector<HTMLElement>('[data-work-showcase]')
+    if (!root || root.dataset.bound === 'true') return
+
+    const dataEl = root.querySelector<HTMLScriptElement>('[data-work-projects]')
+    const dialog = root.querySelector<HTMLDialogElement>('[data-work-modal]')
+    if (!dataEl || !dialog) return
+
+    root.dataset.bound = 'true'
+
+    const projects: Project[] = JSON.parse(dataEl.textContent || '[]')
+    const byId = new Map(projects.map((project) => [project.id, project]))
+
+    const imgEl = dialog.querySelector<HTMLImageElement>('[data-modal-image]')
+    const tagEl = dialog.querySelector<HTMLElement>('[data-modal-tag]')
+    const titleEl = dialog.querySelector<HTMLElement>('[data-modal-title]')
+    const descEl = dialog.querySelector<HTMLElement>('[data-modal-desc]')
+    const stackEl = dialog.querySelector<HTMLElement>('[data-modal-stack]')
+    const ctaEl = dialog.querySelector<HTMLAnchorElement>('[data-modal-cta]')
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-modal-close]')
+
+    let selectedProject: Project | null = null
+
+    const closeModal = () => {
+      if (dialog.open) dialog.close()
+      selectedProject = null
+      document.body.style.overflow = ''
+    }
+
+    const openModal = (project: Project) => {
+      selectedProject = project
+
+      if (imgEl) {
+        imgEl.src = project.image
+        imgEl.alt = project.alt
+      }
+      if (tagEl) tagEl.textContent = project.tag
+      if (titleEl) titleEl.textContent = project.name
+      if (descEl) descEl.textContent = project.description
+      if (ctaEl) {
+        ctaEl.href = `/contact?project=${encodeURIComponent(project.name)}`
+      }
+      if (stackEl) {
+        stackEl.replaceChildren(
+          ...project.techStack.map((tech) => {
+            const badge = document.createElement('span')
+            badge.className =
+              'border border-brand-400/25 bg-forest-950 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-brand-200'
+            badge.textContent = tech
+            return badge
+          }),
+        )
+      }
+
+      document.body.style.overflow = 'hidden'
+      dialog.showModal()
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-project-trigger]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.dataset.projectTrigger
+        const project = id ? byId.get(id) : undefined
+        if (project) openModal(project)
+      })
+    })
+
+    closeBtn?.addEventListener('click', closeModal)
+    ctaEl?.addEventListener('click', () => {
+      if (selectedProject) closeModal()
+    })
+
+    // Close when clicking the ::backdrop area outside the dialog box.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeModal()
+    })
+
+    // Handles Escape key and programmatic close calls.
+    dialog.addEventListener('close', () => {
+      selectedProject = null
+      document.body.style.overflow = ''
+    })
+  }
+
+  document.addEventListener('astro:before-swap', () => {
+    document.body.style.overflow = ''
+  })
+  document.addEventListener('astro:page-load', bindWorkShowcase)
+  document.addEventListener('astro:after-swap', bindWorkShowcase)
+
+  bindWorkShowcase()
+</script>

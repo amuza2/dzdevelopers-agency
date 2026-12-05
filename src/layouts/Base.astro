@@ -27,7 +27,7 @@ const organization = {
   '@type': 'ProfessionalService',
   name: 'DZ Developers',
   url: site.href,
-  logo: new URL('/images/agency.png', site).href,
+  logo: new URL('/images/logo.png', site).href,
   image: ogImage,
   description,
   areaServed: 'DZ',
@@ -61,6 +61,8 @@ const organization = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/images/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/favicon.png" />
     <meta name="theme-color" content="#2c2c2c" />
 
     <!-- Reveal styles only arm when JS is available, so nothing is ever left
