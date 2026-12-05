@@ -6,3 +6,6 @@ dist/
 # Original BeTheme export, kept locally for reference only. Not part of the
 # build and 4.2 MB of dead weight in every clone.
 legacy/
+
+# Local agent tooling directory.
+skills/
