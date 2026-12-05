@@ -15,7 +15,7 @@ interface Props {
 const {
   title,
   description,
-  image = '/images/home_agency_subheader.jpg',
+  image = '/images/og-image.jpg',
   noindex = false,
 } = Astro.props
 
@@ -74,13 +74,13 @@ const organization = {
       document.documentElement.classList.add('js')
     </script>
 
-    <!-- Lato 300 is the template's display face; Roboto handles body copy and
-         the small uppercase labels. -->
+    <!-- Lato 300 is the template's display face; Roboto 300/400 handles body
+         copy and the small uppercase labels. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Roboto:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300&family=Roboto:wght@300;400&display=swap"
     />
 
     <meta property="og:type" content="website" />
@@ -89,6 +89,9 @@ const organization = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DZ Developers — Web & Mobile Product Studio" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(organization)} />

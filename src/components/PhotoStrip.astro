@@ -16,7 +16,7 @@ interface Props {
 }
 
 const {
-  image = '/images/home_agency_section_2.jpg',
+  image = '/images/home_agency_section_2.webp',
   position = 'object-[50%_45%]',
   height = 'h-[240px] sm:h-[360px]',
   alt = '',
@@ -27,6 +27,8 @@ const {
   <img
     src={image}
     alt={alt}
+    width="1920"
+    height="867"
     class={`w-full object-cover ${position} ${height}`}
     loading="lazy"
     decoding="async"
