@@ -1,32 +1,67 @@
 ---
 import Icon from './Icon.astro'
 
+export interface ProjectSlide {
+  src: string
+  alt: string
+  label?: string
+}
+
 export interface Project {
   id: string
   name: string
+  modalTitle?: string
   tag: string
   image: string
   alt: string
+  gallery?: ProjectSlide[]
   techStack: string[]
   highlights: string[]
   description: string
+  liveUrl?: string
 }
 
 const projects: Project[] = [
   {
-    id: 'techgear',
-    name: 'TechGear Marketplace',
+    id: 'qubixtech',
+    name: 'QubixTech',
+    modalTitle: 'QubixTech Storefront & Back Office',
     tag: 'E-commerce platform',
-    image: '/images/work-techgear.webp',
-    alt: 'Dark-mode gaming hardware e-commerce storefront for TechGear Marketplace',
-    techStack: ['Django', 'PostgreSQL', 'Vue', 'Tailwind CSS'],
+    image: '/images/work-qubixtech.webp',
+    alt: 'Dark-mode QubixTech gaming and tech hardware storefront on desktop and mobile',
+    gallery: [
+      {
+        src: '/images/work-qubixtech.webp',
+        alt: 'Dark-mode QubixTech gaming and tech hardware storefront on desktop and mobile',
+        label: 'Storefront — Desktop & Mobile',
+      },
+      {
+        src: '/images/work-qubixtech-product.webp',
+        alt: 'QubixTech product detail page showing HP OMEN 16 pricing in DA, hardware specs, and WhatsApp checkout',
+        label: 'Product Detail & Specs',
+      },
+      {
+        src: '/images/work-qubixtech-catalog.webp',
+        alt: 'QubixTech laptops catalogue with dynamic sidebar price, brand, and availability filters',
+        label: 'Catalogue & Dynamic Filters',
+      },
+    ],
+    techStack: [
+      'Nuxt 3',
+      'Vue 3',
+      'TypeScript',
+      'PostgreSQL',
+      'Drizzle ORM',
+      'Tailwind CSS',
+      'Docker',
+    ],
     highlights: [
-      'Faceted product search & filters',
-      'Role-based inventory & order admin',
-      'Automated PostgreSQL backups & TLS',
+      'SSR catalogue, dynamic filters & instant search',
+      'Role-based admin for inventory, orders & coupons',
+      'Bilingual EN/FR storefront, Sharp image CDN & Docker deploy',
     ],
     description:
-      'High-performance hardware storefront with server-rendered product catalogues, dynamic filtering, and full inventory administration.',
+      'High-performance bilingual (EN/FR) hardware storefront with server-rendered catalogues, dynamic spec filtering, local courier & COD checkout across 58 wilayas, and full back-office administration.',
   },
   {
     id: 'novotrend',
@@ -77,7 +112,7 @@ const projects: Project[] = [
               type="button"
               data-project-trigger={project.id}
               aria-haspopup="dialog"
-              aria-label={`View details for ${project.name} — ${project.tag}`}
+              aria-label={`View details for ${project.modalTitle || project.name} — ${project.tag}`}
               class="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-400"
             >
               <span class="tile block aspect-[4/3] ring-1 ring-white/[0.08]">
@@ -138,20 +173,47 @@ const projects: Project[] = [
         type="button"
         data-modal-close
         aria-label="Close modal"
-        class="absolute right-3 top-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-white/20 bg-forest-950/80 text-white/80 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:bg-forest-950 hover:text-white"
+        class="absolute right-3 top-3 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-white/20 bg-forest-950/85 text-white/85 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:bg-forest-950 hover:text-white"
       >
         <Icon name="close" size={16} />
       </button>
 
-      <div class="max-h-[42vh] overflow-hidden bg-[#08100d]">
+      <div class="relative flex h-[300px] items-center justify-center overflow-hidden bg-[#08100d] sm:h-[380px]">
         <img
           data-modal-image
           src=""
           alt=""
-          width="1200"
-          height="900"
-          class="max-h-[42vh] w-full object-cover"
+          class="h-full w-full object-contain"
         />
+
+        <button
+          type="button"
+          data-modal-prev
+          hidden
+          aria-label="Previous screenshot"
+          class="absolute left-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/20 bg-forest-950/85 text-white/85 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:bg-forest-950 hover:text-white"
+        >
+          <Icon name="chevron-left" size={16} />
+        </button>
+
+        <button
+          type="button"
+          data-modal-next
+          hidden
+          aria-label="Next screenshot"
+          class="absolute right-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/20 bg-forest-950/85 text-white/85 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:bg-forest-950 hover:text-white"
+        >
+          <Icon name="chevron-right" size={16} />
+        </button>
+
+        <div
+          data-modal-bar
+          hidden
+          class="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 bg-gradient-to-t from-forest-950/90 via-forest-950/60 to-transparent px-4 py-3"
+        >
+          <p data-modal-caption class="text-[11px] uppercase tracking-[0.16em] text-white/85" />
+          <div data-modal-dots class="flex items-center gap-1.5" role="tablist" aria-label="Project screenshots" />
+        </div>
       </div>
 
       <div class="p-6 sm:p-7">
@@ -169,14 +231,27 @@ const projects: Project[] = [
             />
           </div>
 
-          <a
-            data-modal-cta
-            href="/contact"
-            class="btn btn-solid inline-flex shrink-0 items-center justify-center gap-2 px-6 py-3"
-          >
-            Request similar project
-            <Icon name="arrow-right" size={14} />
-          </a>
+          <div class="flex shrink-0 flex-wrap items-center gap-3">
+            <a
+              data-modal-live
+              hidden
+              href=""
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 border border-white/25 px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-white/85 no-underline transition-colors duration-200 hover:border-brand-400 hover:text-white"
+            >
+              Live site
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+            <a
+              data-modal-cta
+              href="/contact"
+              class="btn btn-solid inline-flex shrink-0 items-center justify-center gap-2 px-6 py-3"
+            >
+              Request similar project
+              <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
         </div>
 
         <p
@@ -200,15 +275,24 @@ const projects: Project[] = [
 </section>
 
 <script>
+  interface ProjectSlide {
+    src: string
+    alt: string
+    label?: string
+  }
+
   interface Project {
     id: string
     name: string
+    modalTitle?: string
     tag: string
     image: string
     alt: string
+    gallery?: ProjectSlide[]
     techStack: string[]
     highlights: string[]
     description: string
+    liveUrl?: string
   }
 
   function bindWorkShowcase() {
@@ -225,21 +309,61 @@ const projects: Project[] = [
     const byId = new Map(projects.map((project) => [project.id, project]))
 
     const imgEl = dialog.querySelector<HTMLImageElement>('[data-modal-image]')
+    const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-modal-prev]')
+    const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-modal-next]')
+    const barEl = dialog.querySelector<HTMLElement>('[data-modal-bar]')
+    const captionEl = dialog.querySelector<HTMLElement>('[data-modal-caption]')
+    const dotsEl = dialog.querySelector<HTMLElement>('[data-modal-dots]')
     const tagEl = dialog.querySelector<HTMLElement>('[data-modal-tag]')
     const titleEl = dialog.querySelector<HTMLElement>('[data-modal-title]')
     const descEl = dialog.querySelector<HTMLElement>('[data-modal-desc]')
     const highlightsEl = dialog.querySelector<HTMLUListElement>('[data-modal-highlights]')
     const stackEl = dialog.querySelector<HTMLElement>('[data-modal-stack]')
     const ctaEl = dialog.querySelector<HTMLAnchorElement>('[data-modal-cta]')
+    const liveEl = dialog.querySelector<HTMLAnchorElement>('[data-modal-live]')
     const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-modal-close]')
 
     let selectedProject: Project | null = null
+    let slides: ProjectSlide[] = []
+    let slideIndex = 0
     let lastTrigger: HTMLButtonElement | null = null
     let navigatingAway = false
+
+    const renderSlide = (index: number) => {
+      if (!slides.length) return
+      slideIndex = (index + slides.length) % slides.length
+      const slide = slides[slideIndex]
+
+      if (imgEl) {
+        imgEl.src = slide.src
+        imgEl.alt = slide.alt
+      }
+
+      const multi = slides.length > 1
+      if (prevBtn) prevBtn.hidden = !multi
+      if (nextBtn) nextBtn.hidden = !multi
+      if (barEl) barEl.hidden = !multi
+
+      if (multi && captionEl) {
+        const counter = `${slideIndex + 1} / ${slides.length}`
+        captionEl.textContent = slide.label ? `${counter} — ${slide.label}` : counter
+      }
+
+      if (dotsEl) {
+        dotsEl.querySelectorAll<HTMLButtonElement>('button').forEach((dot, i) => {
+          const active = i === slideIndex
+          dot.setAttribute('aria-selected', String(active))
+          dot.className = active
+            ? 'h-1.5 w-6 cursor-pointer bg-brand-400 transition-all'
+            : 'h-1.5 w-2.5 cursor-pointer bg-white/35 transition-all hover:bg-white/70'
+        })
+      }
+    }
 
     const closeModal = () => {
       if (dialog.open) dialog.close()
       selectedProject = null
+      slides = []
       document.body.style.overflow = ''
     }
 
@@ -248,15 +372,41 @@ const projects: Project[] = [
       lastTrigger = trigger
       navigatingAway = false
 
-      if (imgEl) {
-        imgEl.src = project.image
-        imgEl.alt = project.alt
+      slides =
+        project.gallery && project.gallery.length > 0
+          ? project.gallery
+          : [{ src: project.image, alt: project.alt }]
+
+      if (dotsEl) {
+        dotsEl.replaceChildren(
+          ...(slides.length > 1
+            ? slides.map((s, i) => {
+                const dot = document.createElement('button')
+                dot.type = 'button'
+                dot.setAttribute('role', 'tab')
+                dot.setAttribute('aria-label', s.label || `Screenshot ${i + 1}`)
+                dot.addEventListener('click', () => renderSlide(i))
+                return dot
+              })
+            : []),
+        )
       }
+
+      renderSlide(0)
+
       if (tagEl) tagEl.textContent = project.tag
-      if (titleEl) titleEl.textContent = project.name
+      if (titleEl) titleEl.textContent = project.modalTitle || project.name
       if (descEl) descEl.textContent = project.description
       if (ctaEl) {
         ctaEl.href = `/contact?project=${encodeURIComponent(project.name)}`
+      }
+      if (liveEl) {
+        if (project.liveUrl) {
+          liveEl.href = project.liveUrl
+          liveEl.hidden = false
+        } else {
+          liveEl.hidden = true
+        }
       }
       if (highlightsEl) {
         highlightsEl.replaceChildren(
@@ -299,6 +449,20 @@ const projects: Project[] = [
       })
     })
 
+    prevBtn?.addEventListener('click', () => renderSlide(slideIndex - 1))
+    nextBtn?.addEventListener('click', () => renderSlide(slideIndex + 1))
+
+    dialog.addEventListener('keydown', (event) => {
+      if (slides.length <= 1) return
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        renderSlide(slideIndex - 1)
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        renderSlide(slideIndex + 1)
+      }
+    })
+
     closeBtn?.addEventListener('click', closeModal)
     ctaEl?.addEventListener('click', () => {
       navigatingAway = true
@@ -313,6 +477,7 @@ const projects: Project[] = [
     // Handles Escape key and programmatic close calls.
     dialog.addEventListener('close', () => {
       selectedProject = null
+      slides = []
       document.body.style.overflow = ''
       if (!navigatingAway) lastTrigger?.focus()
       lastTrigger = null
