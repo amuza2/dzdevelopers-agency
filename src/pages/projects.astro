@@ -47,140 +47,46 @@ import { PROJECT_CATEGORIES, projects } from '../data/projects'
                 ? project.gallery
                 : [{ src: project.image, alt: project.alt, label: project.modalTitle || project.name }]
             const multi = slides.length > 1
-            const reversed = index % 2 === 1
+            const initialCaption = multi
+              ? `1 / ${slides.length}${slides[0].label ? ` — ${slides[0].label}` : ''}`
+              : slides[0].label || project.name
             return (
               <article
                 data-project-card
                 data-project-category={project.category}
-                class="grid items-start gap-10 py-14 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-16"
+                class="grid grid-cols-1 items-start gap-12 py-14 lg:grid-cols-12 lg:gap-14 lg:py-20"
               >
-                <div
-                  class={reversed ? 'lg:order-2' : undefined}
-                  data-reveal
-                  data-project-gallery
-                  data-gallery-slides={JSON.stringify(slides)}
-                  tabindex={multi ? 0 : undefined}
-                  aria-label={`${project.name} screenshot gallery`}
-                >
-                  <div class="group relative aspect-[4/3] overflow-hidden border border-ink-200 bg-[#08100d]">
-                    <button
-                      type="button"
-                      data-gallery-open
-                      aria-haspopup="dialog"
-                      aria-label={`View full-size screenshot for ${project.name}`}
-                      class="block h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-400"
-                    >
-                      <img
-                        data-gallery-main
-                        src={slides[0].src}
-                        alt={slides[0].alt}
-                        width="1200"
-                        height="900"
-                        loading={index === 0 ? 'eager' : 'lazy'}
-                        decoding="async"
-                        class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </button>
+                <!-- LEFT COLUMN: Project Details -->
+                <div class="space-y-7 lg:col-span-6" data-reveal>
+                  <div>
+                    <div class="mb-4 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-ink-500">
+                      <span class="font-medium text-brand-700">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span class="h-px w-8 bg-ink-300" aria-hidden="true" />
+                      <span>{project.tag}</span>
+                    </div>
 
-                    <span
-                      aria-hidden="true"
-                      class="pointer-events-none absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 border border-white/25 bg-forest-950/85 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/85 opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100"
-                    >
-                      <Icon name="zoom-in" size={13} />
-                      Zoom
-                    </span>
+                    <h2 class="font-display text-3xl font-light leading-[1.15] tracking-tight text-ink-900 sm:text-4xl lg:text-[40px]">
+                      {project.modalTitle || project.name}
+                    </h2>
 
-                    {
-                      multi && (
-                        <>
-                          <button
-                            type="button"
-                            data-gallery-prev
-                            aria-label={`Previous screenshot for ${project.name}`}
-                            class="absolute left-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-forest-950/85 text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:bg-forest-950 hover:text-white"
-                          >
-                            <Icon name="chevron-left" size={16} />
-                          </button>
-
-                          <button
-                            type="button"
-                            data-gallery-next
-                            aria-label={`Next screenshot for ${project.name}`}
-                            class="absolute right-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-forest-950/85 text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:bg-forest-950 hover:text-white"
-                          >
-                            <Icon name="chevron-right" size={16} />
-                          </button>
-
-                          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-gradient-to-t from-forest-950/90 via-forest-950/55 to-transparent px-4 py-3">
-                            <p
-                              data-gallery-caption
-                              class="text-[10.5px] uppercase tracking-[0.16em] text-white/90"
-                            >
-                              {`1 / ${slides.length}${slides[0].label ? ` — ${slides[0].label}` : ''}`}
-                            </p>
-                          </div>
-                        </>
-                      )
-                    }
+                    <p class="mt-5 text-[15px] leading-[1.8] text-ink-600">
+                      {project.description}
+                    </p>
                   </div>
 
-                  {
-                    multi && (
-                      <div
-                        class={slides.length === 2 ? 'mt-3 grid grid-cols-2 gap-3' : 'mt-3 grid grid-cols-3 gap-3'}
-                        role="tablist"
-                        aria-label={`${project.name} screenshots`}
-                      >
-                        {slides.map((slide, sIdx) => (
-                          <button
-                            type="button"
-                            role="tab"
-                            aria-selected={sIdx === 0 ? 'true' : 'false'}
-                            data-gallery-thumb={String(sIdx)}
-                            class="group relative block cursor-pointer overflow-hidden border border-ink-200 bg-[#0c1613] text-left opacity-70 transition-all duration-200 hover:border-brand-500 hover:opacity-100 aria-selected:border-brand-500 aria-selected:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
-                          >
-                            <img
-                              src={slide.src}
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                              aria-hidden="true"
-                              class="aspect-[16/10] w-full object-cover"
-                            />
-                            {slide.label && (
-                              <span class="block truncate border-t border-white/10 bg-forest-950 px-2 py-1.5 text-[10px] uppercase tracking-[0.12em] text-white/80 group-aria-selected:text-brand-400">
-                                {slide.label}
-                              </span>
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    )
-                  }
-                </div>
+                  <hr class="border-ink-200" />
 
-                <div class={reversed ? 'lg:order-1' : undefined} data-reveal style="--reveal-delay:90ms">
-                  <div class="flex items-center gap-3">
-                    <span class="font-display text-[13px] font-light tracking-[0.16em] text-brand-700">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span class="h-px w-6 bg-ink-300" aria-hidden="true" />
-                    <p class="eyebrow text-ink-500">{project.tag}</p>
-                  </div>
-
-                  <h2 class="t-h2 mt-4">{project.modalTitle || project.name}</h2>
-
-                  <p class="mt-5 text-[15px] leading-[1.85] text-ink-500">
-                    {project.description}
-                  </p>
-
-                  <div class="mt-6 border-t border-ink-100 pt-5">
-                    <p class="text-[10.5px] uppercase tracking-[0.2em] text-ink-500">Key deliverables</p>
-                    <ul class="mt-3 space-y-2 text-[14px] text-ink-700">
+                  <div>
+                    <h3 class="mb-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-400">
+                      Key deliverables
+                    </h3>
+                    <ul class="space-y-3 text-[14px] leading-relaxed text-ink-600">
                       {
                         project.highlights.map((item) => (
-                          <li class="flex items-baseline gap-2.5 leading-snug">
-                            <span class="text-brand-500" aria-hidden="true">—</span>
+                          <li class="flex items-start gap-3">
+                            <span class="mt-0.5 font-medium text-brand-500" aria-hidden="true">—</span>
                             <span>{item}</span>
                           </li>
                         ))
@@ -188,20 +94,20 @@ import { PROJECT_CATEGORIES, projects } from '../data/projects'
                     </ul>
                   </div>
 
-                  <div class="mt-6 flex flex-wrap gap-2">
+                  <div class="flex flex-wrap gap-2 pt-1">
                     {
                       project.techStack.map((tech) => (
-                        <span class="border border-ink-200 bg-ink-50 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-ink-600">
+                        <span class="border border-ink-200 bg-ink-50 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-600">
                           {tech}
                         </span>
                       ))
                     }
                   </div>
 
-                  <div class="mt-8 flex flex-wrap items-center gap-4">
+                  <div class="flex flex-wrap items-center gap-4 pt-2">
                     <a
                       href={`/contact?project=${encodeURIComponent(project.name)}`}
-                      class="btn btn-solid inline-flex items-center gap-2 px-6 py-3"
+                      class="btn btn-solid inline-flex items-center gap-3 px-6 py-3.5"
                     >
                       Request similar project
                       <Icon name="arrow-right" size={14} />
@@ -221,6 +127,104 @@ import { PROJECT_CATEGORIES, projects } from '../data/projects'
                       )
                     }
                   </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Clean 16:10 Interactive Gallery -->
+                <div
+                  class="space-y-3 lg:col-span-6"
+                  data-reveal
+                  style="--reveal-delay:90ms"
+                  data-project-gallery
+                  data-gallery-slides={JSON.stringify(slides)}
+                  tabindex={multi ? 0 : undefined}
+                  aria-label={`${project.name} screenshot gallery`}
+                >
+                  <button
+                    type="button"
+                    data-gallery-open
+                    aria-haspopup="dialog"
+                    aria-label={`View full-size screenshot for ${project.name}`}
+                    title="Click to enlarge"
+                    class="group relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden border border-ink-200 bg-ink-50 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                  >
+                    <img
+                      data-gallery-main
+                      src={slides[0].src}
+                      alt={slides[0].alt}
+                      width="1280"
+                      height="800"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                    />
+
+                    <span
+                      aria-hidden="true"
+                      class="pointer-events-none absolute right-3 top-3 bg-ink-900/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100"
+                    >
+                      Click to zoom
+                    </span>
+                  </button>
+
+                  <div class="flex items-center justify-between gap-4 pt-0.5 text-xs text-ink-500">
+                    <span data-gallery-caption class="font-medium text-ink-700">
+                      {initialCaption}
+                    </span>
+
+                    {
+                      multi && (
+                        <div class="flex shrink-0 items-center gap-1.5">
+                          <button
+                            type="button"
+                            data-gallery-prev
+                            aria-label={`Previous screenshot for ${project.name}`}
+                            class="cursor-pointer border border-ink-200 bg-white px-2.5 py-1 text-ink-600 transition-colors duration-200 hover:border-brand-500 hover:bg-ink-50 hover:text-ink-900"
+                          >
+                            ←
+                          </button>
+                          <button
+                            type="button"
+                            data-gallery-next
+                            aria-label={`Next screenshot for ${project.name}`}
+                            class="cursor-pointer border border-ink-200 bg-white px-2.5 py-1 text-ink-600 transition-colors duration-200 hover:border-brand-500 hover:bg-ink-50 hover:text-ink-900"
+                          >
+                            →
+                          </button>
+                        </div>
+                      )
+                    }
+                  </div>
+
+                  {
+                    multi && (
+                      <div
+                        class={slides.length === 2 ? 'grid grid-cols-2 gap-3 pt-1' : 'grid grid-cols-3 gap-3 pt-1'}
+                        role="tablist"
+                        aria-label={`${project.name} screenshots`}
+                      >
+                        {slides.map((slide, sIdx) => (
+                          <button
+                            type="button"
+                            role="tab"
+                            aria-selected={sIdx === 0 ? 'true' : 'false'}
+                            aria-label={slide.label || `${project.name} screenshot ${sIdx + 1}`}
+                            title={slide.label || `${project.name} screenshot ${sIdx + 1}`}
+                            data-gallery-thumb={String(sIdx)}
+                            class="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border border-ink-200 bg-ink-50 opacity-65 transition-all duration-200 hover:opacity-100 aria-selected:border-brand-500 aria-selected:opacity-100 aria-selected:ring-2 aria-selected:ring-brand-500/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                          >
+                            <img
+                              src={slide.src}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              aria-hidden="true"
+                              class="pointer-events-none h-full w-full object-cover object-top"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )
+                  }
                 </div>
               </article>
             )
@@ -258,43 +262,41 @@ import { PROJECT_CATEGORIES, projects } from '../data/projects'
         </button>
       </div>
 
-      <button
-        type="button"
-        data-lightbox-prev
-        hidden
-        aria-label="Previous screenshot"
-        class="fixed left-4 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-forest-950/90 text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:text-white sm:left-6"
-      >
-        <Icon name="chevron-left" size={20} />
-      </button>
-
-      <button
-        type="button"
-        data-lightbox-next
-        hidden
-        aria-label="Next screenshot"
-        class="fixed right-4 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-forest-950/90 text-white/90 backdrop-blur-xs transition-colors duration-200 hover:border-brand-400 hover:text-white sm:right-6"
-      >
-        <Icon name="chevron-right" size={20} />
-      </button>
-
       <div
         data-lightbox-stage
-        class="flex flex-1 items-center justify-center overflow-auto px-4 py-16 sm:px-16"
+        class="flex flex-1 items-center justify-center overflow-auto px-4 pb-20 pt-16 sm:px-10"
       >
         <img
           data-lightbox-image
           src=""
           alt=""
-          class="max-h-[82vh] max-w-[88vw] cursor-zoom-in select-none object-contain shadow-2xl transition-all duration-200"
+          class="max-h-[80vh] max-w-[90vw] cursor-zoom-in select-none border border-white/15 bg-ink-900 object-contain shadow-2xl transition-all duration-200"
         />
       </div>
 
-      <div class="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center p-4 sm:p-5">
-        <p
-          data-lightbox-counter
-          class="border border-white/15 bg-forest-950/85 px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-xs"
-        />
+      <div class="pointer-events-none fixed inset-x-0 bottom-0 z-20 px-4 py-4 sm:px-8 sm:py-5">
+        <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 border border-white/15 bg-forest-950/90 px-4 py-2.5 text-xs text-white/85 backdrop-blur-xs">
+          <p data-lightbox-counter class="font-medium text-white" />
+
+          <div data-lightbox-nav hidden class="pointer-events-auto flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              data-lightbox-prev
+              aria-label="Previous screenshot"
+              class="cursor-pointer border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white transition-colors duration-200 hover:border-brand-400 hover:bg-white/20"
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              data-lightbox-next
+              aria-label="Next screenshot"
+              class="cursor-pointer border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white transition-colors duration-200 hover:border-brand-400 hover:bg-white/20"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
       </div>
     </dialog>
   </section>
@@ -345,6 +347,7 @@ import { PROJECT_CATEGORIES, projects } from '../data/projects'
       const lightbox = root.querySelector<HTMLDialogElement>('[data-lightbox]')
       const lbStage = lightbox?.querySelector<HTMLElement>('[data-lightbox-stage]')
       const lbImg = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-image]')
+      const lbNav = lightbox?.querySelector<HTMLElement>('[data-lightbox-nav]')
       const lbPrev = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-prev]')
       const lbNext = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-next]')
       const lbZoom = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-zoom]')
@@ -374,8 +377,8 @@ import { PROJECT_CATEGORIES, projects } from '../data/projects'
         }
         if (lbImg) {
           lbImg.className = zoomed
-            ? 'h-auto w-[min(1440px,160vw)] max-w-none cursor-zoom-out select-none shadow-2xl transition-all duration-200'
-            : 'max-h-[82vh] max-w-[88vw] cursor-zoom-in select-none object-contain shadow-2xl transition-all duration-200'
+            ? 'h-auto w-[min(1440px,160vw)] max-w-none cursor-zoom-out select-none border border-white/15 bg-ink-900 shadow-2xl transition-all duration-200'
+            : 'max-h-[80vh] max-w-[90vw] cursor-zoom-in select-none border border-white/15 bg-ink-900 object-contain shadow-2xl transition-all duration-200'
         }
         if (lbStage) {
           lbStage.classList.toggle('items-start', zoomed)
@@ -396,8 +399,7 @@ import { PROJECT_CATEGORIES, projects } from '../data/projects'
         }
 
         const multi = lbSlides.length > 1
-        if (lbPrev) lbPrev.hidden = !multi
-        if (lbNext) lbNext.hidden = !multi
+        if (lbNav) lbNav.hidden = !multi
 
         if (lbCounter) {
           if (multi) {
