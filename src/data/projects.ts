@@ -73,6 +73,7 @@ export const projects: Project[] = [
     ],
     description:
       'High-performance bilingual (EN/FR) hardware storefront with server-rendered catalogues, dynamic spec filtering, local courier & COD checkout across 58 wilayas, and full back-office administration.',
+    liveUrl: 'https://qubixtech.store/',
   },
   {
     id: 'poissons-blanc',
@@ -119,6 +120,7 @@ export const projects: Project[] = [
     ],
     description:
       'Full-stack marine aquaculture management platform and bilingual (FR/EN) storefront for a Mediterranean fish farm in Messelmoun, Tipasa — unifying offshore cage monitoring (suivi des cages), feed forecasting, biomass & mortality analytics, document management, inventory, purchases, sales, employee management, and an integrated AI assistant.',
+    liveUrl: 'https://www.poissonsblanc.com/',
   },
   {
     id: '7seller',
@@ -166,6 +168,7 @@ export const projects: Project[] = [
     ],
     description:
       'Trilingual (AR/FR/EN) multi-tenant e-commerce SaaS platform tailored for the Algerian and MENA markets, enabling merchants to launch and manage multiple online storefronts with custom domains, Cash on Delivery, local CIB/Edahabia payments via Chargily, EcoTrack courier fulfillment, AI-assisted product & landing page generation, and real-time Telegram/WhatsApp order notifications.',
+    liveUrl: 'https://7seller.com/',
   },
   {
     id: 'sahlaschool',
@@ -184,6 +187,7 @@ export const projects: Project[] = [
     ],
     description:
       'SahlaSchool connects students and families with verified private professionals near them across web and mobile — post a demand, browse nearby requests, compare offers, and choose the right professional with full Arabic (RTL) and French support.',
+    liveUrl: 'https://sahlaschool.com/',
   },
 ]
 
