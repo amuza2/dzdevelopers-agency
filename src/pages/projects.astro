@@ -52,9 +52,10 @@ import { PROJECT_CATEGORIES, projects } from '../data/projects'
               : slides[0].label || project.name
             return (
               <article
+                id={project.id}
                 data-project-card
                 data-project-category={project.category}
-                class="grid grid-cols-1 items-start gap-12 py-14 lg:grid-cols-12 lg:gap-14 lg:py-20"
+                class="grid scroll-mt-20 grid-cols-1 items-start gap-12 py-14 lg:grid-cols-12 lg:gap-14 lg:py-20"
               >
                 <!-- LEFT COLUMN: Project Details -->
                 <div class="space-y-7 lg:col-span-6" data-reveal>

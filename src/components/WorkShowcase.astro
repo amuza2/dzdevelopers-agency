@@ -1,68 +1,74 @@
 ---
-import Icon from './Icon.astro'
-import ProjectModal from './ProjectModal.astro'
 import { featuredProjects } from '../data/projects'
 ---
 
-<section class="section bg-forest-950 text-white" aria-labelledby="work-heading" data-work-showcase>
+<section
+  class="bg-[#0d1714] py-20 text-white"
+  aria-labelledby="work-heading"
+  data-work-showcase
+>
   <div class="wrap">
-    <div class="text-center" data-reveal>
-      <p class="eyebrow text-white/55">Selected work</p>
-      <h2 id="work-heading" class="t-h2 mt-4 text-white">Products in production</h2>
-      <hr class="mx-auto mt-8 w-16 border-0 border-t border-brand-400/70" />
+    <!-- Section Header -->
+    <div class="mb-14 text-center" data-reveal>
+      <p class="mb-2 text-[11px] font-medium uppercase tracking-[0.22em] text-brand-400/80">
+        Selected Work
+      </p>
+      <h2 id="work-heading" class="font-display text-3xl font-light tracking-tight text-white md:text-4xl">
+        Products in production
+      </h2>
+      <div class="mx-auto mt-6 h-px w-12 bg-brand-500/50" aria-hidden="true" />
     </div>
 
-    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- Unified 3-Column Project Grid -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
       {
         featuredProjects.map((project, index) => (
-          <article data-reveal style={`--reveal-delay:${index * 90}ms`}>
-            <button
-              type="button"
-              data-project-trigger={project.id}
-              aria-haspopup="dialog"
-              aria-label={`View details for ${project.modalTitle || project.name} — ${project.tag}`}
-              class="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-400"
-            >
-              <span class="tile block aspect-[4/3] ring-1 ring-white/[0.08]">
-                <img
-                  src={project.image}
-                  alt={project.alt}
-                  width="1200"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  class="group-hover:scale-[1.04]"
-                />
-                <span class="tile-veil group-hover:opacity-100" />
-                <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute bottom-3 right-3 border border-white/25 bg-forest-950/85 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white/90 opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100"
-                >
-                  Quick view
-                </span>
-              </span>
+          <a
+            href={`/projects#${project.id}`}
+            data-reveal
+            style={`--reveal-delay:${index * 90}ms`}
+            class="group flex flex-col overflow-hidden rounded-lg border border-brand-700/35 bg-[#111e1a]/75 p-3 no-underline transition-all duration-300 hover:border-brand-400/50 hover:bg-[#13231e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-400"
+          >
+            <!-- 16:10 Framed Image -->
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-md bg-[#0a120f]">
+              <img
+                src={project.image}
+                alt={project.alt}
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
 
-              <span class="mt-6 block text-center">
-                <span class="inline-block border-b border-white/25 pb-2.5 font-display text-[21px] font-light text-brand-400 transition-colors duration-300 group-hover:border-brand-400 group-hover:text-white">
-                  {project.name}
-                </span>
-                <span class="mt-3.5 block text-[10.5px] uppercase tracking-[0.2em] text-white/50">
-                  {project.tag}
-                </span>
-              </span>
-            </button>
-          </article>
+            <!-- Card Footer -->
+            <div class="py-5 text-center">
+              <h3 class="font-display text-lg font-light text-white/95 transition-colors group-hover:text-brand-200">
+                {project.name}
+              </h3>
+              <div
+                class="mx-auto my-2.5 h-px w-10 bg-brand-500/35 transition-all duration-300 group-hover:w-16 group-hover:bg-brand-400/70"
+                aria-hidden="true"
+              />
+              <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-white/55">
+                {project.tag}
+              </p>
+            </div>
+          </a>
         ))
       }
     </div>
 
-    <p class="mt-16 text-center" data-reveal>
-      <a href="/projects" class="link-more text-brand-400 hover:text-white">
+    <!-- Bottom CTA -->
+    <div class="mt-14 text-center" data-reveal>
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-white/65 no-underline transition-colors hover:text-brand-400"
+      >
         View all projects
-        <Icon name="arrow-right" size={14} />
+        <span aria-hidden="true">→</span>
       </a>
-    </p>
+    </div>
   </div>
-
-  <ProjectModal projects={featuredProjects} />
 </section>
